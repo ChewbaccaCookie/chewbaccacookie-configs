@@ -15,65 +15,11 @@ This repository contains reusable configurations for Renovate, Prettier, ESLint,
 
 ### Prettier
 
-The Prettier configuration requires Node.js 24 or newer.
+See the [Prettier package README](javascript/prettier/README.md) for installation and usage.
 
-Install the Prettier configuration package by running:
+### ESLint
 
-```bash
-npm i -D @chewbaccacookie/prettier-config
-```
-
-Then, create a `.prettierrc` file in your project root with the following entry:
-
-```json
-"@chewbaccacookie/prettier-config"
-```
-
-### Eslint
-
-The ESLint configuration requires Node.js 24 or newer, ESLint 10.4 or newer within the 10.x series, and TypeScript 4.8.4 through 6.0.
-
-For npm installs, add this override to your root `package.json` while `eslint-plugin-react` still declares an ESLint 9 peer dependency:
-
-```json
-{
-    "overrides": {
-        "eslint-plugin-react": {
-            "eslint": "$eslint"
-        }
-    }
-}
-```
-
-Install the necessary packages:
-
-```bash
-npm install -D 'eslint@^10.4.0' prettier @chewbaccacookie/eslint-config @chewbaccacookie/prettier-config@1.3
-```
-
-Create `eslint.config.js` in your project root and add the appropriate configuration:
-
-```javascript
-// Base configuration for javascript
-import config from "@chewbaccacookie/eslint-config";
-
-export default [...config];
-
-// Base configuration for typescript
-import config from "@chewbaccacookie/eslint-config/typescript";
-
-export default [...config];
-
-// For React projects
-import config from "@chewbaccacookie/eslint-config/react";
-
-export default [...config];
-
-// For React projects with Typescript
-import config from "@chewbaccacookie/eslint-config/react-typescript";
-
-export default [...config];
-```
+See the [ESLint package README](javascript/eslint/README.md) for installation and the available JavaScript, TypeScript, and React presets.
 
 ### Renovate
 
@@ -104,7 +50,7 @@ In the `examples` directory, you can find Javascript and Typescript examples for
 
 Contributions are welcome! If you have a configuration file you'd like to add, please feel free to make a pull request.
 
-Run `mise install node` to install Node.js 24, the version used by CI.
+Run `mise install node` to install the Node.js version pinned in `mise.toml`.
 
 CI checks pull requests for newly introduced high or critical dependency advisories and scans Git history for secrets with Gitleaks.
 `npm ci` rejects unreviewed dependency install scripts. Use `npm install-scripts ls` to see which scripts need review. After the

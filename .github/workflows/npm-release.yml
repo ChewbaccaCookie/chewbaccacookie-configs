@@ -51,9 +51,10 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-          registry-url: https://registry.npmjs.org
 
       - name: Stage package
         env:
           PACKAGE_NAME: ${{ inputs.package }}
-        run: npm stage publish --workspace "$PACKAGE_NAME" --access public --ignore-scripts
+        run: >-
+          npm stage publish --workspace "$PACKAGE_NAME" --access public --ignore-scripts
+          --registry=https://registry.npmjs.org/ --loglevel=verbose
