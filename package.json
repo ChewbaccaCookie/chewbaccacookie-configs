@@ -2,20 +2,31 @@
     "name": "chewbaccacookie-configs",
     "version": "1.0.0",
     "description": "",
-    "main": "index.js",
     "scripts": {
-        "format": "prettier --write \"./**/*.{ts,tsx,js,jsx,json,mjml}\"",
+        "format": "prettier --check .",
+        "format:fix": "prettier --write .",
         "lint": "eslint . --max-warnings=0",
+        "lint:fix": "eslint . --fix",
+        "knip": "knip",
+        "check": "npm run format && npm run lint && npm run knip && npm run test",
         "test": "npm run --workspaces --if-present test"
     },
     "workspaces": [
         "javascript/*",
         "examples/*"
     ],
+    "allowScripts": {
+        "@swc/core": false
+    },
+    "overrides": {
+        "eslint-plugin-react": {
+            "eslint": "$eslint"
+        }
+    },
     "devDependencies": {
         "@chewbaccacookie/prettier-config": "file:javascript/prettier",
-        "eslint": "9.39.5",
-        "prettier": "3.10.2",
-        "prettier-plugin-sort-json": "4.3.0"
+        "eslint": "10.16.0",
+        "knip": "6.53.0",
+        "prettier": "3.10.2"
     }
 }

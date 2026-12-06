@@ -1,0 +1,6 @@
+[tools]
+node = "24.23.0"
+gitleaks = "8.30.1"
+
+[settings]
+pin = true
