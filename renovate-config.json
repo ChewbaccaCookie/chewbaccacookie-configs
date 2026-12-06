@@ -21,9 +21,23 @@
             "matchUpdateTypes": ["major"]
         },
         {
+            "description": "Disable major Node.js runtime updates",
             "enabled": false,
-            "matchPackageNames": ["node"],
+            "matchPackageNames": ["node", "actions/node-versions", "docker.io/library/node"],
             "matchUpdateTypes": ["major"]
+        },
+        {
+            "description": "Keep Go patch updates available when a new release line exists",
+            "matchDatasources": ["golang-version", "github-releases", "docker"],
+            "matchPackageNames": ["go", "golang", "actions/go-versions", "docker.io/library/golang"],
+            "separateMinorPatch": true
+        },
+        {
+            "description": "Disable Go upgrades to a different release line",
+            "enabled": false,
+            "matchDatasources": ["golang-version", "github-releases", "docker"],
+            "matchPackageNames": ["go", "golang", "actions/go-versions", "docker.io/library/golang"],
+            "matchUpdateTypes": ["major", "minor"]
         },
         {
             "groupName": "remarkjs",
