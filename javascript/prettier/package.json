@@ -1,8 +1,21 @@
 {
     "name": "@chewbaccacookie/prettier-config",
-    "version": "1.4.0",
+    "version": "1.4.1",
+    "description": "Shared Prettier config with recursive JSON key sorting and Tailwind CSS class sorting.",
+    "license": "MIT",
+    "keywords": [
+        "prettier",
+        "prettier-config",
+        "formatter",
+        "tailwindcss",
+        "json"
+    ],
     "main": "./prettier.config.js",
     "type": "module",
+    "homepage": "https://github.com/ChewbaccaCookie/chewbaccacookie-configs/blob/main/javascript/prettier/README.md",
+    "bugs": {
+        "url": "https://github.com/ChewbaccaCookie/chewbaccacookie-configs/issues"
+    },
     "repository": {
         "type": "git",
         "url": "git+https://github.com/ChewbaccaCookie/chewbaccacookie-configs.git",

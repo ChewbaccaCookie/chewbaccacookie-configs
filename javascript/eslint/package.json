@@ -1,8 +1,22 @@
 {
     "name": "@chewbaccacookie/eslint-config",
     "author": "ChewbaccaCookie",
-    "version": "1.4.0",
+    "version": "1.4.1",
+    "description": "ESLint flat configs for JavaScript, TypeScript, and React with Prettier formatting checks.",
+    "license": "MIT",
+    "keywords": [
+        "eslint",
+        "eslintconfig",
+        "flat-config",
+        "javascript",
+        "typescript",
+        "react"
+    ],
     "type": "module",
+    "homepage": "https://github.com/ChewbaccaCookie/chewbaccacookie-configs/blob/main/javascript/eslint/README.md",
+    "bugs": {
+        "url": "https://github.com/ChewbaccaCookie/chewbaccacookie-configs/issues"
+    },
     "repository": {
         "type": "git",
         "url": "git+https://github.com/ChewbaccaCookie/chewbaccacookie-configs.git",
