@@ -1,4 +1,7 @@
 export const reactRules = {
+    // Keep default exports compatible with the arrow functions required for named React components.
+    "unicorn/default-export-style": ["error", { functions: "separate" }],
+
     // Specify whether double or single quotes should be used in JSX attributes
     // https://eslint.org/docs/rules/jsx-quotes
     "jsx-quotes": ["error", "prefer-double"],

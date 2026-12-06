@@ -1,5 +1,6 @@
-import { FlatCompat } from "@eslint/eslintrc";
+import { fixupPluginRules } from "@eslint/compat";
 import reactPlugin from "eslint-plugin-react";
+import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
 
@@ -7,7 +8,7 @@ import { defaultIgnoreConfig } from "./defaults.js";
 import { jsConfig, jsExtensions } from "./js-config.js";
 import { reactRules } from "./rules/react.js";
 
-const compat = new FlatCompat();
+export const reactHooksConfig = reactHooks.configs.flat.recommended;
 
 export const jsReactConfig = {
     ...jsConfig,
@@ -23,7 +24,7 @@ export const jsReactConfig = {
     },
     plugins: {
         ...jsConfig.plugins,
-        react: reactPlugin,
+        react: fixupPluginRules(reactPlugin),
         "react-refresh": reactRefresh,
     },
     settings: { react: { version: "detect" } },
@@ -34,4 +35,4 @@ export const jsReactConfig = {
     },
 };
 
-export default [...jsExtensions, ...compat.extends("plugin:react-hooks/recommended"), jsReactConfig, defaultIgnoreConfig];
+export default [...jsExtensions, reactHooksConfig, jsReactConfig, defaultIgnoreConfig];

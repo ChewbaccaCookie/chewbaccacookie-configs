@@ -1,18 +1,21 @@
 # 🍪 ChewbaccaCookie-Configs 🍪
 
-This repository contains a variety of configuration files that can be used in development projects. Currently, there are configuration files/packages for Renovate, Prettier, and Eslint. Each configuration file is designed to be easily integrated into your project.
+This repository contains reusable configurations for Renovate, Prettier, ESLint, and golangci-lint.
 
 ## 📦 Configs / Packages
 
 - **Renovate**
 - **Prettier**
 - **Eslint**
-  - Base (Javascript and Typescript)
-  - React (Javascript and Typescript)
+    - Base (Javascript and Typescript)
+    - React (Javascript and Typescript)
+- **golangci-lint** for Go
 
 ## 📲 Installation
 
 ### Prettier
+
+The Prettier configuration requires Node.js 24 or newer.
 
 Install the Prettier configuration package by running:
 
@@ -28,12 +31,24 @@ Then, create a `.prettierrc` file in your project root with the following entry:
 
 ### Eslint
 
-The ESLint configuration requires Node.js 20.19+, 22.13+, or 24+ and supports ESLint 9 and TypeScript 4.8.4 through 6.0. Use Node.js 24 to run this repository's tests. ESLint 10 and TypeScript 7 are pending support from the React ESLint plugin and typescript-eslint, respectively.
+The ESLint configuration requires Node.js 24 or newer, ESLint 10.4 or newer within the 10.x series, and TypeScript 4.8.4 through 6.0.
+
+For npm installs, add this override to your root `package.json` while `eslint-plugin-react` still declares an ESLint 9 peer dependency:
+
+```json
+{
+    "overrides": {
+        "eslint-plugin-react": {
+            "eslint": "$eslint"
+        }
+    }
+}
+```
 
 Install the necessary packages:
 
 ```bash
-npm install -D eslint@9 prettier @chewbaccacookie/eslint-config @chewbaccacookie/prettier-config@1.3
+npm install -D 'eslint@^10.4.0' prettier @chewbaccacookie/eslint-config @chewbaccacookie/prettier-config@1.3
 ```
 
 Create `eslint.config.js` in your project root and add the appropriate configuration:
@@ -71,6 +86,16 @@ You can reuse the Renovate configuration file by adding the following to your `r
 }
 ```
 
+### golangci-lint
+
+Copy [the Go template](go/.golangci.yml) to the directory containing your `go.mod`. With golangci-lint v2 installed, run `golangci-lint run`
+in that directory. Run `golangci-lint fmt` to apply `gofmt`.
+
+### Knip
+
+Run `npm run knip` from the repository root to check for unused and undeclared npm dependencies across the workspaces. Knip reads its
+settings from [knip.json](knip.json) and runs as part of `npm run check` locally and in CI.
+
 ## 📂 Examples
 
 In the `examples` directory, you can find Javascript and Typescript examples for Eslint and React.
@@ -78,6 +103,25 @@ In the `examples` directory, you can find Javascript and Typescript examples for
 ## 🙌 Contributing
 
 Contributions are welcome! If you have a configuration file you'd like to add, please feel free to make a pull request.
+
+Run `mise install node` to install Node.js 24, the version used by CI.
+
+CI checks pull requests for newly introduced high or critical dependency advisories and scans Git history for secrets with Gitleaks.
+`npm ci` rejects unreviewed dependency install scripts. Use `npm install-scripts ls` to see which scripts need review. After the
+`dependency-review` check has run on a pull request, select it as a required check in the default branch ruleset.
+
+To scan staged changes before every commit, run these commands once per clone. The hook uses the Gitleaks version pinned in `mise.toml`.
+
+```sh
+mise install gitleaks
+git config --local core.hooksPath .githooks
+```
+
+### npm releases
+
+Configure each package's npm Trusted Publisher for `ChewbaccaCookie/chewbaccacookie-configs`, workflow `npm-release.yml`, and environment
+`npm-release`. Grant permission to stage only. Once configured, run **Stage npm release** from `main`, then review and approve the staged
+package on npm.
 
 ## 📃 License
 

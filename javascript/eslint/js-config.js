@@ -34,10 +34,6 @@ export const jsConfig = {
     },
 };
 
-export const jsExtensions = [
-    pluginJs.configs.recommended,
-    eslintPluginPrettierRecommended,
-    eslintPluginUnicorn.configs["flat/recommended"],
-];
+export const jsExtensions = [pluginJs.configs.recommended, eslintPluginPrettierRecommended, eslintPluginUnicorn.configs.recommended];
 
 export default [...jsExtensions, jsConfig, defaultIgnoreConfig];

@@ -14,14 +14,14 @@
         "react-dom": "19.3.1"
     },
     "devDependencies": {
-        "@types/react": "19.3.0",
+        "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
         "@vitejs/plugin-react-swc": "4.3.3",
         "typescript": "6.0.3",
-        "vite": "8.3.5",
+        "vite": "8.4.1",
         "@chewbaccacookie/prettier-config": "file:../../javascript/prettier",
         "@chewbaccacookie/eslint-config": "file:../../javascript/eslint",
-        "eslint": "9.39.5",
-        "prettier": "3.9.10"
+        "eslint": "10.16.0",
+        "prettier": "3.10.2"
     }
 }

@@ -2,11 +2,10 @@
     "name": "express-server-typescript",
     "version": "1.0.0",
     "description": "",
-    "main": "index.js",
     "type": "module",
     "scripts": {
         "build": "tsc",
-        "start": "node index.js",
+        "start": "node build/index.js",
         "lint": "eslint . --max-warnings=0"
     },
     "dependencies": {
@@ -16,8 +15,8 @@
         "@chewbaccacookie/eslint-config": "file:../../javascript/eslint",
         "@chewbaccacookie/prettier-config": "file:../../javascript/prettier",
         "@types/express": "5.0.6",
-        "eslint": "9.39.5",
+        "eslint": "10.16.0",
         "express": "5.3.0",
-        "prettier": "3.9.10"
+        "prettier": "3.10.2"
     }
 }

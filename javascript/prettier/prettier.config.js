@@ -10,4 +10,18 @@ export default {
     tabWidth: 4,
     trailingComma: "es5",
     useTabs: false,
+    overrides: [
+        {
+            files: ["*.yaml", "*.yml"],
+            options: {
+                tabWidth: 2,
+            },
+        },
+        {
+            files: ["*.md"],
+            options: {
+                proseWrap: "always",
+            },
+        },
+    ],
 };
