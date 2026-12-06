@@ -40,6 +40,12 @@
             "matchUpdateTypes": ["major", "minor"]
         },
         {
+            "allowedVersions": "!/^v?7\\./",
+            "description": "Disable TypeScript 7 updates",
+            "matchDatasources": ["npm"],
+            "matchPackageNames": ["typescript"]
+        },
+        {
             "groupName": "remarkjs",
             "matchPackagePatterns": ["^react-markdown$", "^remark-"],
             "matchUpdateTypes": ["major"]
